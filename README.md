@@ -7,14 +7,21 @@ I am currently building [Velator](https://velator.ai).
 
 ## Open source
 
-- [Map Design](https://github.com/ashishkaloge/map-design) turns map specifications and data into HTML, SVG, and PNG maps with real geography.
-- [Coding Agent Guidelines](https://github.com/ashishkaloge/coding-agent-guidelines) gives Claude Code, Codex, Cursor, and other coding agents simple rules for small, verified changes.
-- [Awesome Agentic Engineering](https://github.com/ashishkaloge/awesome-agentic-engineering) curates useful tools and workflows for AI coding agents.
-- [Code Review Council](https://github.com/ashishkaloge/code-review-council) cross-checks code changes with Claude Code and Codex and keeps only findings that two reviewers support.
-- [Agent Policy Map](https://github.com/ashishkaloge/agent-policy-map) compares documented instruction discovery across Claude Code, Codex, Cursor, and GitHub Copilot.
-- [Agent Cost Guard](https://github.com/ashishkaloge/agent-cost-guard) adds a local approval gate for supported cloud-cost actions proposed by coding agents.
-- [Production Launch Prompts](https://github.com/ashishkaloge/production-launch-prompts) provides 21 practical audits for checking an app before real users arrive.
-- [Awesome Agent Instructions](https://github.com/ashishkaloge/awesome-agent-instructions) helps keep AGENTS.md, CLAUDE.md, rules, and skills lean with a sourced guide and a cleanup skill.
+### Maps
+
+[Map Design](https://github.com/ashishkaloge/map-design) is a skill for Claude Code and Codex. Turn a CSV into a [choropleth by US state](https://github.com/ashishkaloge/map-design/tree/main/examples/us-population-change) or make an [OpenStreetMap city poster](https://github.com/ashishkaloge/map-design/tree/main/examples/lisbon). You can also run it with Node.js.
+
+### Coding agents
+
+| What you want to do | Where to start |
+| --- | --- |
+| Give Claude Code or Codex a small set of project rules | [Coding Agent Guidelines](https://github.com/ashishkaloge/coding-agent-guidelines) |
+| Shorten an existing `AGENTS.md` or `CLAUDE.md` without dropping approval rules | [Trim Instructions](https://github.com/ashishkaloge/coding-agent-guidelines/tree/main/skills/trim-instructions) |
+| Find out why two coding agents see different instructions for the same file | [Agent Policy Map](https://github.com/ashishkaloge/agent-policy-map) |
+| Require approval before an agent runs `terraform apply` or creates an EC2 instance | [Agent Cost Guard](https://github.com/ashishkaloge/agent-cost-guard) |
+| Cross-check a diff with Claude Code and Codex | [Code Review Council](https://github.com/ashishkaloge/code-review-council) |
+| Review an app before launch and track fixes in a scorecard | [Production Launch Prompts](https://github.com/ashishkaloge/production-launch-prompts) |
+| Choose MCP servers, testing tools and review workflows | [Awesome Agentic Engineering](https://github.com/ashishkaloge/awesome-agentic-engineering) |
 
 ## What I care about
 

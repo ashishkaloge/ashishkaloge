@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do I turn a CSV into a US state map? | Map Design</title>
+  <meta name="description" content="Make a choropleth map from a CSV with Node.js. Match FIPS codes to US states, check the values and export offline HTML and editable SVG.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/map-design/">
+  <meta property="og:title" content="How do I turn a CSV into a US state map? | Map Design">
+  <meta property="og:description" content="Make a choropleth map from a CSV with Node.js. Match FIPS codes to US states, check the values and export offline HTML and editable SVG.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/map-design/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Map Design</p>
+      <h1>How do I turn a CSV into a US state map?</h1>
+      <p class="lead">A choropleth shades each area by a value. This example maps population change across the US states and DC from April 2020 to July 2024 using Census estimates.</p>
+      <h2>Check the join and render the map</h2>
+      <p>Use Node.js 20 or newer. Map Design includes the state boundaries and the CSV, so you can run this example offline after downloading the source. You can skip the package install.</p>
+      <pre><code>git clone --depth 1 https://github.com/ashishkaloge/map-design.git
+cd map-design
+node skills/map-design/scripts/map.mjs check examples/us-population-change/spec.json
+node skills/map-design/scripts/map.mjs render examples/us-population-change/spec.json --out out/us-change --no-png</code></pre>
+      <h2>Check two states against the CSV</h2>
+      <p>Look for zero unmatched rows. Open <code>out/us-change.html</code> and hover over Texas and California. You should see 7.35% and −0.31% respectively. Open <code>out/us-change.svg</code> to edit the labels or colours.</p>
+      <h2>Use your own numbers</h2>
+      <p>Point <code>data</code> at your CSV, set <code>join</code> to the state identifier and set <code>value</code> to the column to shade. Preserve leading zeroes in codes like <code>01</code>. The percentage suffix adds a symbol, so calculate the percentage in the data first.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/map-design">Map Design</a></li>
+          <li><a href="https://github.com/ashishkaloge/map-design/blob/main/examples/us-population-change/README.md">Map walkthrough</a></li>
+          <li><a href="https://github.com/ashishkaloge/map-design/blob/main/examples/us-population-change/states.csv">Census CSV</a></li>
+          <li><a href="https://github.com/ashishkaloge/map-design/blob/main/examples/us-population-change/spec.json">Map settings</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

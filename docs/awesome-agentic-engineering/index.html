@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do I check a coding agent’s fix? | Awesome Agentic Engineering</title>
+  <meta name="description" content="Pick a Claude Code or Codex workflow for a failing test, a missing tool or a skipped rule. Learn what to include in a pull request so others can verify it.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/awesome-agentic-engineering/">
+  <meta property="og:title" content="How do I check a coding agent’s fix? | Awesome Agentic Engineering">
+  <meta property="og:description" content="Pick a Claude Code or Codex workflow for a failing test, a missing tool or a skipped rule. Learn what to include in a pull request so others can verify it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/awesome-agentic-engineering/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Awesome Agentic Engineering</p>
+      <h1>How do I check a coding agent’s fix?</h1>
+      <p class="lead">Awesome Agentic Engineering is a curated list of tools and workflows for AI coding agents. Start with a problem you can reproduce. A patch that passes the existing tests can still leave the original bug in place.</p>
+      <h2>Ask for a regression test first</h2>
+      <p>For a cart that crashes with zero items, try this request in Claude Code or Codex.</p>
+      <blockquote>Write a test for an empty cart. Run it on the original code and show the failure. Make the smallest fix you can, run the same test again and check the rest of the cart tests.</blockquote>
+      <h2>Read the two results together</h2>
+      <p>If the original test fails on the missing item and the patched one passes, put the command and both results in the pull request. If both pass, check that the test reaches the failing code. If the first run fails during setup, fix the setup before drawing a conclusion.</p>
+      <h2>When the problem is elsewhere</h2>
+      <p>For a missed project instruction, record the target and launch directory before changing a rule. For a missing MCP tool, compare the server’s tool list with what the client exposes. The list links to each tool’s documentation.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/awesome-agentic-engineering">Awesome Agentic Engineering</a></li>
+          <li><a href="https://github.com/ashishkaloge/awesome-agentic-engineering/blob/main/README.md#start-here">Choose a workflow</a></li>
+          <li><a href="https://github.com/ashishkaloge/awesome-agentic-engineering/blob/main/README.md#testing-and-verification">Testing tools</a></li>
+          <li><a href="https://github.com/ashishkaloge/awesome-agentic-engineering/blob/main/README.md#mcp-servers">MCP servers</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

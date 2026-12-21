@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can I require approval for Terraform changes? | Agent Cost Guard</title>
+  <meta name="description" content="Preview a Terraform cost check without running Terraform. See when Claude Code can ask for approval and when the Codex hook denies a proposed command.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/agent-cost-guard/">
+  <meta property="og:title" content="How can I require approval for Terraform changes? | Agent Cost Guard">
+  <meta property="og:description" content="Preview a Terraform cost check without running Terraform. See when Claude Code can ask for approval and when the Codex hook denies a proposed command.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/agent-cost-guard/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Agent Cost Guard</p>
+      <h1>How can I require approval for Terraform changes?</h1>
+      <p class="lead">Agent Cost Guard checks a proposed command before an agent runs it. Compare a Terraform plan with an apply using the local inspector. You can try this without a cloud account.</p>
+      <h2>Inspect two commands as text</h2>
+      <p>Use Node.js 20 or newer in a scratch npm project. Only the inspector runs. It reads the words after <code>--</code> without starting Terraform.</p>
+      <pre><code>npm install --save-dev --save-exact @ashishkaloge/agent-cost-guard@0.1.1
+./node_modules/.bin/agent-cost-guard inspect -- terraform plan
+./node_modules/.bin/agent-cost-guard inspect -- terraform apply</code></pre>
+      <h2>Read the decision</h2>
+      <p><code>plan</code> returns <strong>allow</strong> and exits with 0 because no cost rule matched. <code>apply</code> returns <strong>approval required</strong> and exits with 2. The inspector cannot tell you how much the proposed infrastructure will cost.</p>
+      <h2>Connect the hook separately</h2>
+      <p>Installing the package leaves agent permissions unchanged. When you configure the documented hooks, Claude Code can ask for approval. The Codex hook denies the same request so it cannot proceed silently. Test the hook response with the sample payload before relying on it.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/agent-cost-guard">Agent Cost Guard</a></li>
+          <li><a href="https://github.com/ashishkaloge/agent-cost-guard/blob/main/docs/INTEGRATIONS.md#terraform-apply-in-claude-code-and-codex">Compare the hook replies</a></li>
+          <li><a href="https://github.com/ashishkaloge/agent-cost-guard/blob/main/docs/INTEGRATIONS.md#host-behavior">Host behaviour</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

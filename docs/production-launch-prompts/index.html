@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do I verify a launch blocker is fixed? | Production Launch Prompts</title>
+  <meta name="description" content="Follow a duplicate export issue across two SaaS release reviews. Use a production readiness checklist, prompts and a scorecard to record the fix.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/production-launch-prompts/">
+  <meta property="og:title" content="How do I verify a launch blocker is fixed? | Production Launch Prompts">
+  <meta property="og:description" content="Follow a duplicate export issue across two SaaS release reviews. Use a production readiness checklist, prompts and a scorecard to record the fix.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/production-launch-prompts/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Production Launch Prompts</p>
+      <h1>How do I verify a launch blocker is fixed?</h1>
+      <p class="lead">A launch review is easier to repeat when each finding has an ID, an owner and a way to reproduce it. Production Launch Prompts includes 21 prompts, a readiness checklist and a release scorecard for Claude Code or Codex.</p>
+      <h2>Follow one export through two reviews</h2>
+      <p>Open the fictional SaaS scorecard. Find H3, where retrying a job can create a second copy of a file. Follow that ID down to the review history.</p>
+      <table>
+        <thead><tr><th>Review</th><th>What happened to H3</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline</td><td>The export runs again because it has no job key.</td></tr>
+          <tr><td>First recheck</td><td>Other fixes land. Duplicate exports remain possible.</td></tr>
+          <tr><td>Second recheck</td><td>The scorecard closes H3 after the retry fix.</td></tr>
+        </tbody>
+      </table>
+      <h2>What would prove the fix?</h2>
+      <p>In a test environment, retry the same export with the same job key. Expect one output. Then request a different export and confirm it still runs. Record the test, revision and result against H3. Keep it open if you cannot reproduce the check.</p>
+      <p>The sample verdict illustrates a release decision. Use your own evidence to decide whether to ship.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/production-launch-prompts">Production Launch Prompts</a></li>
+          <li><a href="https://github.com/ashishkaloge/production-launch-prompts/blob/main/examples/fictional-saas-scorecard.md#re-audit-history">Fictional scorecard</a></li>
+          <li><a href="https://github.com/ashishkaloge/production-launch-prompts/blob/main/SCORECARD.md">Blank scorecard</a></li>
+          <li><a href="https://github.com/ashishkaloge/production-launch-prompts/blob/main/prompts/README.md">Prompt index</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

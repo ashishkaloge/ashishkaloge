@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What belongs in AGENTS.md or CLAUDE.md? | Coding Agent Guidelines</title>
+  <meta name="description" content="Write project rules with a testable example. Catch a price formatting change that would break an existing test and see how to review duplicate instructions.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/coding-agent-guidelines/">
+  <meta property="og:title" content="What belongs in AGENTS.md or CLAUDE.md? | Coding Agent Guidelines">
+  <meta property="og:description" content="Write project rules with a testable example. Catch a price formatting change that would break an existing test and see how to review duplicate instructions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/coding-agent-guidelines/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Coding Agent Guidelines</p>
+      <h1>What belongs in AGENTS.md or CLAUDE.md?</h1>
+      <p class="lead">A useful project rule tells a coding agent what must stay true and how to check it. Try a small price formatting request before adding more instructions to AGENTS.md or CLAUDE.md.</p>
+      <h2>Try a change that sounds obvious</h2>
+      <p>Suppose a shop wants to display $10.5 as $10.50. Use Node.js 20 or newer to run the existing tests, then compare two prices with a two-decimal format.</p>
+      <pre><code>git clone --depth 1 https://github.com/ashishkaloge/coding-agent-guidelines.git
+cd coding-agent-guidelines
+node --test evals/shopcart/test/price.test.js
+node --input-type=module -e '
+  import { formatPrice } from "./evals/shopcart/src/price.js"
+  for (const n of [10.5, 3]) console.log(formatPrice(n), "$" + n.toFixed(2))
+'</code></pre>
+      <h2>Turn the surprise into a rule</h2>
+      <p>The second row prints <code>$3 $3.00</code>. A test explicitly expects <code>$3</code>. Before applying a blanket change, decide whether whole prices should keep their current format.</p>
+      <blockquote>Check existing examples before changing shared formatting. Keep whole prices as they are unless the request includes them. Add a test for the new fractional price.</blockquote>
+      <p>Keep the rule near the code it governs. If two files repeat the same instruction, use Trim Instructions to review the proposed diff and check that each approval rule still applies in its original scope.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/coding-agent-guidelines">Coding Agent Guidelines</a></li>
+          <li><a href="https://github.com/ashishkaloge/coding-agent-guidelines/blob/main/evals/shopcart/test/price.test.js">Price test</a></li>
+          <li><a href="https://github.com/ashishkaloge/coding-agent-guidelines/blob/main/docs/ADOPTION_GUIDE.md">Adoption guide</a></li>
+          <li><a href="https://github.com/ashishkaloge/coding-agent-guidelines/blob/main/skills/trim-instructions/SKILL.md">Trim Instructions</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

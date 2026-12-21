@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 214" fill="none">
+  <defs>
+    <path id="hill" d="M-82 19C-115-26-76-40-50-47S-11-100 41-72S49-18 80 8 78 82 28 74-53 59-82 19Z"/>
+    <g id="contours" stroke="#599787" stroke-width="1.15">
+      <use href="#hill"/>
+      <use href="#hill" transform="scale(.85) rotate(-4)"/>
+      <use href="#hill" transform="scale(.7) rotate(-8)"/>
+      <use href="#hill" transform="scale(.55) rotate(-10)"/>
+      <use href="#hill" transform="scale(.4) rotate(-13)"/>
+      <use href="#hill" transform="scale(.25) rotate(-16)"/>
+    </g>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".9" fill="#a0b6ac"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="7" width="352" height="200" fill="url(#dots)"/>
+  <g fill="#e2f0e6" opacity=".88">
+    <use href="#contours" transform="translate(97 142) rotate(-28) scale(.92 .75)"/>
+    <use href="#contours" transform="translate(248 93) rotate(24) scale(1.15 .95)"/>
+  </g>
+  <path d="M47 164C89 176 84 87 121 90S148 152 187 137 174 48 222 57 234 117 285 86" stroke="#fdfcf5" stroke-width="6"/>
+  <path d="M47 164C89 176 84 87 121 90S148 152 187 137 174 48 222 57 234 117 285 86" stroke="#b34218" stroke-width="2.8" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <g stroke="#fcfcf8" stroke-width="3" fill="#c14617">
+    <circle cx="47" cy="164" r="7"/>
+    <circle cx="187" cy="137" r="6"/>
+    <circle cx="285" cy="86" r="8"/>
+  </g>
+  <path d="M285 85V47h31l-7 8 7 9h-31" fill="#df5b29" stroke="#153b32" stroke-width="2"/>
+</svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which AGENTS.md rules apply to a file? | Agent Policy Map</title>
+  <meta name="description" content="Compare AGENTS.md, CLAUDE.md, Cursor rules and GitHub Copilot instructions for the same TypeScript file. See why changing the launch directory matters.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/agent-policy-map/">
+  <meta property="og:title" content="Which AGENTS.md rules apply to a file? | Agent Policy Map">
+  <meta property="og:description" content="Compare AGENTS.md, CLAUDE.md, Cursor rules and GitHub Copilot instructions for the same TypeScript file. See why changing the launch directory matters.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/agent-policy-map/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Agent Policy Map</p>
+      <h1>Which AGENTS.md rules apply to a file?</h1>
+      <p class="lead">The root instructions say to use pnpm. The frontend says to use npm. Agent Policy Map shows which coding agents see both instructions when you open <code>src/checkout.ts</code>.</p>
+      <h2>Change only the launch directory</h2>
+      <p>Use Node.js 20 or newer. Build the CLI from the source checkout to see exact line numbers. Both commands below inspect the same local files without calling an AI service.</p>
+      <pre><code>git clone --depth 1 https://github.com/ashishkaloge/agent-policy-map.git
+cd agent-policy-map
+npm ci
+npm run build
+p=fixtures/compare/checkout
+node dist/cli.js compare "$p/src/checkout.ts" --root "$p" --cwd "$p"
+node dist/cli.js compare "$p/src/checkout.ts" --root "$p" --cwd "$p/src"</code></pre>
+      <h2>Which agents flag the conflict?</h2>
+      <table>
+        <thead><tr><th>Launch from</th><th>Possible package manager conflict</th></tr></thead>
+        <tbody>
+          <tr><td>Project root</td><td>Cursor and GitHub Copilot CLI</td></tr>
+          <tr><td><code>src</code></td><td>Codex CLI, Cursor and GitHub Copilot CLI</td></tr>
+        </tbody>
+      </table>
+      <p>Codex follows the path from the root to the launch directory. Launching it from <code>src</code> adds <code>src/AGENTS.md</code> line 3 to the root rule on line 4. Claude Code has its own <code>CLAUDE.md</code> in this example, so the default comparison skips the fallback.</p>
+      <p>The CLI models documented behaviour. Check the lockfiles and CI commands before deciding whether the difference is a mistake.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/agent-policy-map">Agent Policy Map</a></li>
+          <li><a href="https://github.com/ashishkaloge/agent-policy-map/blob/main/fixtures/compare/checkout/README.md">Checkout example</a></li>
+          <li><a href="https://github.com/ashishkaloge/agent-policy-map/blob/main/fixtures/compare/checkout/AGENTS.md#L4">Root rule</a></li>
+          <li><a href="https://github.com/ashishkaloge/agent-policy-map/blob/main/fixtures/compare/checkout/src/AGENTS.md#L3">Frontend rule</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can I replay a Claude vs GPT match offline? | Battle of Intelligence</title>
+  <meta name="description" content="Replay five recorded games between Claude and GPT locally. Load the same saved session every time without a model account or new API calls.">
+  <link rel="canonical" href="https://ashishkaloge.github.io/ashishkaloge/battle-of-intelligence/">
+  <meta property="og:title" content="Can I replay a Claude vs GPT match offline? | Battle of Intelligence">
+  <meta property="og:description" content="Replay five recorded games between Claude and GPT locally. Load the same saved session every time without a model account or new API calls.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ashishkaloge.github.io/ashishkaloge/battle-of-intelligence/">
+  <link rel="icon" type="image/svg+xml" href="../compass.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../compass.svg" alt="" width="32" height="32">Ashish Kaloge</a>
+    <nav aria-label="Main">
+      <a href="../#guides">Guides</a>
+      <a href="https://github.com/ashishkaloge">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <a class="back" href="../#guides">← All guides</a>
+      <p class="label">Battle of Intelligence</p>
+      <h1>Can I replay a Claude vs GPT match offline?</h1>
+      <p class="lead">Battle of Intelligence replays recorded matches between Claude and GPT. The game code scores each round. Watching a saved fight needs no model account, API key or new model calls.</p>
+      <h2>Play the same five rounds</h2>
+      <p>Use Node.js 22.18 or newer and pnpm 10.24.0. Download the source and install dependencies while online. Start the local viewer.</p>
+      <pre><code>git clone --depth 1 https://github.com/ashishkaloge/battle-of-intelligence.git
+cd battle-of-intelligence
+pnpm install --frozen-lockfile
+pnpm dev</code></pre>
+      <p>Append this query to the local address printed by Vite.</p>
+      <pre><code>?tier=second&amp;effort=medium&amp;broadcast=launch-2</code></pre>
+      <p>Click <strong>Start</strong> below Battleground. The session runs through Ring, Mirror, Buzzer, Bot Brawl and Bluff before showing the final score.</p>
+      <h2>Why is Start disabled?</h2>
+      <p>Each round needs a recording for the selected models and effort. Check the missing rounds listed by the viewer. Choose Second tier and Medium power to match this session.</p>
+      <p>These scores describe one recorded match. They cannot establish a general model ranking.</p>
+      <section class="sources">
+        <h2 class="label">Source on GitHub</h2>
+        <ul>
+          <li><a href="https://github.com/ashishkaloge/battle-of-intelligence">Battle of Intelligence</a></li>
+          <li><a href="https://github.com/ashishkaloge/battle-of-intelligence/blob/main/README.md#quick-start">Replay instructions</a></li>
+          <li><a href="https://github.com/ashishkaloge/battle-of-intelligence/blob/main/src/games/ring/fights/broadcast-launch-2-ring.json">Saved Ring round</a></li>
+        </ul>
+      </section>
+      <a href="../#guides">Browse all guides →</a>
+    </article>
+  </main>
+  <footer>
+    <a href="../">Ashish Kaloge</a>
+    <a href="../sitemap.xml">Sitemap</a>
+  </footer>
+</body>
+</html>
